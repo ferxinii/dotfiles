@@ -1,12 +1,24 @@
-# Shadowed homebrew paths
+# paths
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
+# Load local, private config
+if [ -f "$HOME/.zshrc.local" ]; then
+    source "$HOME/.zshrc.local"
+fi
 
 # ALIASES
 alias ll='ls -ltrh'
 alias vim='nvim'
 alias vi='nvim'
 alias ..='cd ..'
+alias venv_create='python3 -m venv .venv'
+alias activate='source .venv/bin/activate'
+alias pdb='python -m pdb'
+alias makee='cmake --build build -j5'
+alias cmakee='rm -rf build && cmake -S . -B build && cmake --build build -j5' 
+alias cmaked='rm -rf build && cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS_DEBUG="-g -O0" -DCMAKE_CXX_FLAGS_DEBUG="-g -O0" -DCMAKE_EXE_LINKER_FLAGS_DEBUG="-g" -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF -B build && cmake --build build -j5'
+alias cmakefs='rm -rf build && cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS="-g -O0 -fsanitize=address -fno-omit-frame-pointer" -DCMAKE_EXE_LINKER_FLAGS="-g -O0 -fsanitize=address" -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF -B build && cmake --build build -j5'
 
 
 # COLORS IN LS
@@ -39,4 +51,7 @@ export WORDCHARS='*_-.[]~;!$%^(){}<>'
 
 # ACTIVATE STARSHIP, PROMPT CUSTOMIZER
 eval "$(starship init zsh)"
+
+# CMAKE GENERATE COMPILE_COMMANDS.JSON BY DEFAULT
+export CMAKE_EXPORT_COMPILE_COMMANDS=ON
 
