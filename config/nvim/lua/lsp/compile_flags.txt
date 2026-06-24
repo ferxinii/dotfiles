@@ -1,1 +1,5 @@
- -I/Users/ferxinii/projects/my-lib-c/include 
+ -I.
+ -Iinclude
+ -I../include
+ -I..
+ -I/opt/homebrew/Cellar/open-mpi/5.0.7/include

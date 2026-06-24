@@ -8,20 +8,15 @@ return {
       },
 
       config = function()
+            vim.lsp.set_log_level("off")
 
-            local lspconfig = require("lspconfig")
-
-            -- local capabilities = cmp_nvim_lsp.default_capabilities()
-
-            -- Change the Diagnostic symbols
-            -- (not in youtube nvim video)
             vim.diagnostic.config({
                 signs = {
                 text = {
-                    [vim.diagnostic.severity.ERROR] = "",
-                    [vim.diagnostic.severity.WARN] = "",
-                    [vim.diagnostic.severity.INFO] = "",
-                    [vim.diagnostic.severity.HINT] = "",
+                    [vim.diagnostic.severity.ERROR] = "",
+                    [vim.diagnostic.severity.WARN] = "",
+                    [vim.diagnostic.severity.INFO] = "",
+                    [vim.diagnostic.severity.HINT] = "",
                 },
                 },
                 virtual_text = true,
@@ -29,18 +24,10 @@ return {
                 severity_sort = true,
             })
 
-            lspconfig["pyright"].setup({
+            vim.lsp.config('clangd', {
+                cmd = { vim.fn.stdpath("config") .. "/lua/lsp/clangd-wrapper.sh" },
             })
-            
-            lspconfig["clangd"].setup({
-                cmd = {vim.fn.stdpath("config") .. "/lua/lsp/clangd-wrapper.sh",
-                    -- "clangd",
-                    -- "--header-insertion=never", 
-                    -- "--compile-commands-dir=" .. vim.fn.stdpath("config") .. "/lua/lsp/",
-                 },
-            })
-            
-            lspconfig["r_language_server"].setup({
-            })
+
+            vim.lsp.enable({ 'pyright', 'clangd', 'r_language_server' })
       end
 }

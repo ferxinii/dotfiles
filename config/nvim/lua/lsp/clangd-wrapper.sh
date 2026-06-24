@@ -6,10 +6,9 @@
 # Path to your global compile_flags.txt
 FLAGS_SOURCE="/Users/ferxinii/.config/nvim/lua/lsp/compile_flags.txt"
 
-DIR=$(pwd)
+DIR="${1:-$(pwd)}"
 
 ln -sf "$FLAGS_SOURCE" "$DIR/compile_flags.txt"
-
 clangd "$@"
 
 rm -f $DIR/compile_flags.txt
